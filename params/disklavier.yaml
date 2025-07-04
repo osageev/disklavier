@@ -21,6 +21,7 @@ seeker:
   system: "live"
   mode: "probabilities" # best easy repeat random sequential playlist graph probabilities
   match: "current" # current, next, prev, next 2, prev 2
+  probabilities_dist: [0.4, 0.1, 0.1, 0.1, 0.1, 0.2]
   metric: "specdiff" # pitch-histogram specdiff clf-4note clf-speed clf-tpose clamp
   block_shift: true
 player:

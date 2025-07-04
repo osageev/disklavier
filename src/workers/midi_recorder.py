@@ -114,7 +114,7 @@ class MidiRecorder(Worker, QtCore.QObject):
                     if self.params.pedal_type == "regular":
                         pedal_released = msg.value == 0
                     elif self.params.pedal_type == "inverted":
-                        pedal_released = msg.value == 127
+                        pedal_released = msg.value == 126
                     else:
                         raise ValueError(f"Invalid pedal type: {self.params.pedal_type}")
                     
