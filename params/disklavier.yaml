@@ -1,4 +1,4 @@
-n_transitions: 64
+n_transitions: 256
 initialization: "recording" # kickstart random recording audio
 kickstart_path: "data/datasets/20250420/augmented/20240429-068-06_0084-0091_t10s03.mid"
 # kickstart_path: "data/datasets/20250420/augmented/20241229-094-10_0091-0096_t00s00.mid"
@@ -19,7 +19,7 @@ seeker:
   verbose: True
   seed: ~
   system: "live"
-  mode: "probabilities" # best easy repeat random sequential playlist graph probabilities
+  mode: "best" # best easy repeat random sequential playlist graph probabilities
   match: "current" # current, next, prev, next 2, prev 2
   probabilities_dist: [0.4, 0.1, 0.1, 0.1, 0.1, 0.2]
   metric: "specdiff" # pitch-histogram specdiff clf-4note clf-speed clf-tpose clamp

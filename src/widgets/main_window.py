@@ -164,7 +164,7 @@ class MainWindow(QtWidgets.QMainWindow):
         # specify recording files
         self.pf_master_recording = os.path.join(self.p_log, f"master-recording.mid")
         self.pf_system_recording = os.path.join(self.p_log, f"system-recording.mid")
-        self.pf_player_query = os.path.join(self.p_log, f"player-query.mid")
+        self.pf_player_query = os.path.join(self.p_log, f"playerquery.mid")
         self.pf_player_accompaniment = os.path.join(
             self.p_log, f"player-accompaniment.mid"
         )

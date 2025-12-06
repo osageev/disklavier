@@ -1,0 +1,47 @@
+n_transitions: 256
+initialization: "recording" # kickstart random recording
+kickstart_path: "data/datasets/test/intervals-060-09_1_t00s00.mid"
+player_tracking: true
+augmentation:
+  rearrange: True
+  remove: 0.1
+  target_notes_remaining: ~
+  notes_removed_per_step: 1
+  num_variations_per_step: 3
+  num_plays_per_segment_version: 1
+  total_segments_for_sequence: 1
+scheduler:
+  verbose: True
+  scale_velocity: true
+seeker:
+  verbose: True
+  seed: ~
+  system: "synth"
+  mode: "probabilities" # best easy repeat random sequential playlist graph probabilities
+  match: "current"
+  probabilities_dist: [0.5, 0.15, 0.05, 0.15, 0.05, 0.1]
+  metric: "specdiff" # pitch-histogram specdiff clf-4note clf-speed clf-tpose
+  block_shift: true
+player:
+  verbose: False
+  midi_port: "UM-2G Port 1"
+metronome:
+  verbose: False
+  do_tick: True
+recorder:
+  verbose: True
+  midi_port: "UM-2G Port 1"
+  record: 11 # cc pedal
+  pedal_type: "inverted"
+audio:
+  verbose: True
+  midi_port: "UM-2G Port 1"
+  record: 64
+midi_control:
+  cc_listener:
+    enable: true
+    port_name: "USB Oxygen 8 v2"
+    cc_number: 82
+  transpose_listener:
+    enable: true
+    port_name: "USB Oxygen 8 v2"

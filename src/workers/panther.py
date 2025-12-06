@@ -53,8 +53,7 @@ class Panther(Worker):
         self._connect()
 
         console.log(f"{self.tag} initialization complete")
-        if self.verbose:
-            console.log(f"{self.tag} settings:\n{self.__dict__}")
+        console.log(f"{self.tag} settings:\n{self.__dict__}")
 
     def _connect(self):
         """establish ssh and sftp connections."""
@@ -70,7 +69,8 @@ class Panther(Worker):
             self.ssh = paramiko.SSHClient()
             self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
             self.ssh.connect(
-                hostname=self.remote_host, port=self.port, username=self.user
+                hostname=self.remote_host, port=self.port, username=self.user, 
+key_filename="/Users/sageevoore/.ssh/id_finlayPanther"
             )
             self.sftp = self.ssh.open_sftp()
             if self.verbose:
