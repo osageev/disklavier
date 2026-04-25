@@ -768,12 +768,12 @@ class RunWorker(QtCore.QThread):
             # TODO: make rearrangements configurable via MidiAugmentationConfig
             rearrangements: list[list[int]] = [
                 ids,  # original
-                ids[0:4],  # first four
+                # ids[0:4],  # first four
                 ids[0:4] * 2,  # first four twice
-                ids[-4:],  # last four
+                # ids[-4:],  # last four
                 ids[-4:] * 2,  # last four twice
-                [ids[-2], ids[-1]] * 4,  # last two beats
-                [ids[-1]] * 8,  # last beat
+                # [ids[-2], ids[-1]] * 4,  # last two beats
+                # [ids[-1]] * 8,  # last beat
             ]
             for i, arrangement in enumerate(rearrangements):
                 console.log(f"{self.tag}\t\trearranging seed:\t{arrangement}")

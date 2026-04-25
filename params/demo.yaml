@@ -1,4 +1,4 @@
-n_transitions: 32
+n_transitions: 125
 initialization: "recording" # kickstart random recording
 player_tracking: true
 augmentation:
@@ -19,28 +19,28 @@ seeker:
   mode: "probabilities" # best easy repeat random sequential playlist graph probabilities
   match: "current"
   metric: "specdiff" # pitch-histogram specdiff clf-4note clf-speed clf-tpose
-  probabilities_dist: [0.4, 0.1, 0.1, 0.1, 0.1, 0.2]
+  probabilities_dist: [0.5, 0.1, 0.1, 0.1, 0.1, 0.1]
   block_shift: true
 player:
   verbose: False
-  midi_port: "UM-2G Port 1"
+  midi_port: "GO:KEYS"
 metronome:
   verbose: False
   do_tick: True
 recorder:
   verbose: False
-  midi_port: "UM-2G Port 1"
-  record: 11 # cc pedal
-  pedal_type: "inverted"
+  midi_port: "GO:KEYS"
+  record: 64 # pedal cc number
+  pedal_type: "button"
 audio:
   verbose: False
-  midi_port: "UM-2G Port 1"
+  midi_port: "GO:KEYS"
   record: 64
 midi_control:
   cc_listener:
     enable: true
     port_name: "USB Oxygen 8 v2"
-    cc_number: 82
+    cc_number: 16 # used to be 82
   transpose_listener:
     enable: true
     port_name: "USB Oxygen 8 v2"

@@ -264,7 +264,7 @@ key_filename="/Users/sageevoore/.ssh/id_finlayPanther"
                 pass  # tensor file didn't exist
 
             # upload using self.sftp
-            self.sftp.put(file_path, remote_file_path)
+            self.sftp.put(file_path, remote_file_path, confirm=False)
             if self.verbose:
                 console.log(
                     f"{self.tag} uploaded '{file_path}', waiting for remote '{pf_tensor_remote}'..."

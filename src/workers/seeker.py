@@ -825,6 +825,9 @@ class Seeker(Worker, QtCore.QObject):
     def get_match(
         self, query_embedding: np.ndarray, metric: str | None = None
     ) -> tuple[str, float]:
+        
+        console.log(f"{self.tag} embedding has norm {np.linalg.norm(query_embedding):.4f}")
+
         if metric is None:
             metric = str(self.params.metric)
         elif metric not in EMBEDDING_SIZES.keys():

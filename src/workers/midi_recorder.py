@@ -111,15 +111,21 @@ class MidiRecorder(Worker, QtCore.QObject):
                 # record pedal signal
                 if msg.type == "control_change" and msg.control == self.params.record:
                     # record pedal release check
-                    if self.params.pedal_type == "regular":
-                        pedal_released = msg.value == 0
-                    elif self.params.pedal_type == "inverted":
-                        pedal_released = msg.value == 126
-                    else:
-                        raise ValueError(f"Invalid pedal type: {self.params.pedal_type}")
+                    match self.params.pedal_type:
+                        case "regular":
+                            pedal_released = msg.value == 0
+                        case "inverted":
+                            pedal_released = msg.value == 126
+                        case "button":
+                            pedal_released = msg.value == 0
+                        case _:
+                            raise ValueError(f"Invalid pedal type: {self.params.pedal_type}")
+                        
+
+                    console.log(f"{self.tag} pedal {'released' if pedal_released else 'pressed'} (msg: {msg}), is_recording: {self.is_recording}")
                     
                     # stop recording
-                    if pedal_released:
+                    if pedal_released and self.is_recording:
                         end_time = datetime.now()
                         console.log(
                             f"{self.tag} recorded {(end_time - start_time).total_seconds():.02f} s"
@@ -195,7 +201,7 @@ class MidiRecorder(Worker, QtCore.QObject):
 
                     # record pedal not released, but not already recording
                     # therefore, start recording
-                    elif self.is_recording == False:
+                    elif pedal_released and not self.is_recording:
                         # start recording
                         self.recording_start_timestamp = datetime.now()
                         t_recording_start = self.recording_start_timestamp
